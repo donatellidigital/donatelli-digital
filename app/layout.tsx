@@ -19,7 +19,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'Donatelli Digital',
   description:
-    'Modern, custom websites delivered fast — without the delays, confusion, or technical headaches.'
+    'Modern, custom websites delivered fast — without the delays, confusion, or technical headaches.',
+  icons: {
+    icon: '/donatelli-digital-avatar.png',
+    apple: '/donatelli-digital-avatar.png'
+  }
 };
 
 export default function RootLayout({

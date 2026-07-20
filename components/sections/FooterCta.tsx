@@ -38,7 +38,8 @@ export default function FooterCta({
         </button>
 
         <p className="text-xs text-muted/50 mt-4">
-          No retainers. Straightforward pricing. Clear deliverables.
+          Straightforward pricing. Clear deliverables. No unnecessary long-term
+          contracts.
         </p>
       </div>
 
