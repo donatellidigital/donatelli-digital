@@ -21,7 +21,7 @@ export default function HeroDesign({
           Accepting New Clients
         </div>
 
-        <h1 className="font-playfair text-6xl md:text-8xl lg:text-9xl leading-[0.92] tracking-tight mt-8 font-semibold">
+        <h1 className="font-playfair text-[clamp(2.65rem,11.5vw,7.5rem)] min-[350px]:text-[clamp(3rem,11.5vw,7.5rem)] lg:text-9xl leading-[0.92] tracking-tight mt-8 font-semibold">
           Craftsmanship
           <br />
           <span className="italic font-light text-muted/55">meets</span>{' '}
