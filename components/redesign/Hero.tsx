@@ -64,6 +64,7 @@ export default function Hero({
               fill
               priority
               sizes="(min-width: 1024px) 33vw, 100vw"
+              quality={65}
               className="object-cover grayscale contrast-125 transition-transform duration-700 ease-out hover:scale-105"
             />
             <div className="absolute inset-x-0 bottom-0 bg-ink p-5 text-sm text-white-soft">

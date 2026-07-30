@@ -79,7 +79,7 @@ export default function TestimonialCarousel() {
                   <span className="h-12 w-12 bg-coral" />
                   <span>
                     <strong className="block">{active.author}</strong>
-                    <span className="text-secondary">{active.role}</span>
+                    <span className="text-ink">{active.role}</span>
                   </span>
                 </figcaption>
               </motion.figure>

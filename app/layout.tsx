@@ -2,6 +2,8 @@ import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import './globals.css';
 
+const isVercel = process.env.VERCEL === '1';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://donatellidigital.com'),
   title: 'Donatelli Digital | Strategy, Design & Development',
@@ -57,6 +59,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="https://images.unsplash.com/photo-1717169375815-607a9a72a114?auto=format&fit=crop&fm=jpg&q=80&w=1600"
+          fetchPriority="high"
+        />
+      </head>
       <body className="antialiased">
         <a
           href="#main-content"
@@ -65,7 +75,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <Analytics />
+        {isVercel && <Analytics />}
       </body>
     </html>
   );

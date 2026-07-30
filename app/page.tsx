@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import ContactModal from '@/components/ContactModal';
+import dynamic from 'next/dynamic';
 import CapabilityGrid from '@/components/redesign/CapabilityGrid';
 import FooterCta from '@/components/redesign/FooterCta';
 import Hero from '@/components/redesign/Hero';
@@ -13,6 +13,10 @@ import TestimonialCarousel from '@/components/redesign/TestimonialCarousel';
 import WorkGallery, {
   type StudioProject
 } from '@/components/redesign/WorkGallery';
+
+const ContactModal = dynamic(() => import('@/components/ContactModal'), {
+  ssr: false
+});
 
 const projects: StudioProject[] = [
   {
@@ -61,10 +65,12 @@ export default function Home() {
       <ServiceAccordion onOpenContact={openContact} />
       <TestimonialCarousel />
       <FooterCta onOpenContact={openContact} />
-      <ContactModal
-        open={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      {contactOpen && (
+        <ContactModal
+          open={contactOpen}
+          onClose={() => setContactOpen(false)}
+        />
+      )}
     </main>
   );
 }

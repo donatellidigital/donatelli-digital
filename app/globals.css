@@ -5,7 +5,7 @@
   --paper: #f2efe7;
   --ink: #11110f;
   --acid: #dfff45;
-  --coral: #ff6542;
+  --coral: #ff7a59;
   --sky: #9ab9ff;
   --fog: #d8d5cc;
   --white: #fffefa;
@@ -99,10 +99,17 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background-image: url('/textures/grain.png');
-  background-size: 180px;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(17 17 15 / 0.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgb(17 17 15 / 0.12) 0 1px, transparent 1px);
+  background-position:
+    0 0,
+    9px 11px;
+  background-size:
+    18px 18px,
+    22px 22px;
   content: '';
-  opacity: 0.08;
+  opacity: 0.18;
   pointer-events: none;
   mix-blend-mode: multiply;
 }

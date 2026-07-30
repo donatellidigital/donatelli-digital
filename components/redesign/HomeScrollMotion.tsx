@@ -21,9 +21,6 @@ export default function HomeScrollMotion() {
 
       ScrollTrigger.matchMedia({
         '(min-width: 1024px)': () => {
-          const workSection = document.querySelector<HTMLElement>(
-            '[data-motion="work-section"]'
-          );
           const workPin = document.querySelector<HTMLElement>(
             '[data-motion="work-pin"]'
           );
@@ -31,12 +28,12 @@ export default function HomeScrollMotion() {
             '[data-motion="work-list"]'
           );
 
-          if (!workSection || !workPin || !workList) {
+          if (!workPin || !workList) {
             return;
           }
 
           const trigger = ScrollTrigger.create({
-            trigger: workSection,
+            trigger: workPin,
             start: 'top top+=32',
             end: () => `+=${workList.offsetHeight - workPin.offsetHeight}`,
             pin: workPin,
@@ -77,12 +74,10 @@ export default function HomeScrollMotion() {
           gsap.fromTo(
             element,
             {
-              clipPath: 'inset(10% 8% 10% 8%)',
               scale: 1.06,
               autoAlpha: 0.74
             },
             {
-              clipPath: 'inset(0% 0% 0% 0%)',
               scale: 1,
               autoAlpha: 1,
               duration: 1.1,
@@ -102,49 +97,25 @@ export default function HomeScrollMotion() {
           gsap.fromTo(
             element,
             {
-              y: 64,
-              rotate: index % 2 === 0 ? -1.2 : 1.2,
-              scale: 0.96,
-              autoAlpha: 0.76
+              y: 44,
+              rotate: index % 2 === 0 ? -0.8 : 0.8,
+              scale: 0.98
             },
             {
               y: 0,
               rotate: 0,
               scale: 1,
-              autoAlpha: 1,
-              ease: 'none',
+              duration: 0.9,
+              ease: 'power3.out',
               scrollTrigger: {
                 trigger: element,
-                start: 'top 92%',
-                end: 'top 38%',
-                scrub: 0.7
+                start: 'top 86%',
+                once: true
               }
             }
           );
         }
       );
-
-      const heroMedia = document.querySelector<HTMLElement>(
-        '[data-motion="hero-media"]'
-      );
-
-      if (heroMedia) {
-        gsap.fromTo(
-          heroMedia,
-          { yPercent: 7, scale: 1.04 },
-          {
-            yPercent: -7,
-            scale: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroMedia,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8
-            }
-          }
-        );
-      }
 
       gsap.utils.toArray<HTMLElement>('[data-motion="words"]').forEach(
         (element) => {
@@ -160,7 +131,7 @@ export default function HomeScrollMotion() {
             .split(/\s+/)
             .map(
               (word) =>
-                `<span aria-hidden="true" class="inline-block opacity-20">${word}</span>`
+                `<span aria-hidden="true" class="inline-block opacity-60">${word}</span>`
             )
             .join(' ');
 
@@ -168,14 +139,13 @@ export default function HomeScrollMotion() {
 
           gsap.to(words, {
             opacity: 1,
-            y: 0,
             stagger: 0.08,
-            ease: 'none',
+            duration: 0.6,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: element,
-              start: 'top 82%',
-              end: 'bottom 42%',
-              scrub: 0.7
+              start: 'top 84%',
+              once: true
             }
           });
         }

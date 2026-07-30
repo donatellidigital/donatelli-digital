@@ -59,7 +59,8 @@ export default function WorkGallery({
                   src={project.image}
                   alt={`${project.title} project`}
                   fill
-                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  sizes="(min-width: 1440px) 770px, (min-width: 1024px) 58vw, 100vw"
+                  quality={70}
                   className="object-cover grayscale contrast-125 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
                 />
               </div>

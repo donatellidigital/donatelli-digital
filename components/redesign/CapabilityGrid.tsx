@@ -59,7 +59,8 @@ export default function CapabilityGrid() {
                 src="https://picsum.photos/seed/brand-object/900/1100"
                 alt="Sculptural brand object"
                 fill
-                sizes="(min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 1440px) 440px, (min-width: 768px) 33vw, 100vw"
+                quality={65}
                 className="object-cover grayscale mix-blend-luminosity transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <p className="absolute inset-x-5 bottom-5 bg-coral p-4 text-xl font-bold">
