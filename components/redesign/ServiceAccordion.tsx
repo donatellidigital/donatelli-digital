@@ -20,7 +20,7 @@ const services = [
     title: 'Digital',
     detail: 'Editorial web design, responsive interaction, and conversion flow.',
     image: 'https://picsum.photos/seed/digital-surface/900/1200',
-    glow: 'group-hover:border-coral group-hover:shadow-[0_0_42px_rgba(255,101,66,0.42)]'
+    glow: 'group-hover:border-coral group-hover:shadow-[0_0_42px_rgba(255,122,89,0.42)]'
   },
   {
     title: 'Build',
@@ -80,14 +80,14 @@ export default function ServiceAccordion({
                   className="object-cover grayscale contrast-125 transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-ink/45" />
-                <div className="absolute inset-x-0 bottom-0 min-h-40 p-6 text-white-soft md:p-8">
-                  <h3 className="text-3xl font-black md:text-4xl">
-                    {service.title}
-                  </h3>
-                  <p className="mt-4 max-w-sm translate-y-3 text-sm leading-relaxed text-white/80 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 md:text-base">
-                    {service.detail}
-                  </p>
-                </div>
+              </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 min-h-40 p-6 text-white-soft md:p-8">
+                <h3 className="text-3xl font-black md:text-4xl">
+                  {service.title}
+                </h3>
+                <p className="mt-4 max-w-sm translate-y-3 text-sm leading-relaxed text-white/80 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 md:text-base">
+                  {service.detail}
+                </p>
               </div>
             </article>
           ))}

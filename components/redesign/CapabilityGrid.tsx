@@ -44,9 +44,14 @@ export default function CapabilityGrid() {
               <p className="max-w-2xl text-[clamp(2rem,4vw,4.4rem)] font-bold leading-[1.02]">
                 Strategy with enough edge to become an experience.
               </p>
-              <div className="grid grid-cols-2 gap-4 border-t border-white/20 pt-5 text-sm text-white/70 md:grid-cols-4">
+              <div className="grid grid-cols-2 border-t border-white/20 pt-5 text-sm text-white/70 md:flex md:items-center md:justify-between md:gap-0">
                 {capabilities.map((item) => (
-                  <span key={item}>{item}</span>
+                  <span
+                    key={item}
+                    className="relative pr-5 md:flex-1 md:not-last:border-r md:not-last:border-white/15 md:not-first:pl-8"
+                  >
+                    {item}
+                  </span>
                 ))}
               </div>
             </article>
