@@ -1,30 +1,33 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,600,700,900&display=swap');
 @import 'tailwindcss';
 
-/* ---------------------------------------------------
-   BRAND PALETTE — YOUR SINGLE SOURCE OF TRUTH
---------------------------------------------------- */
 :root {
-  --primary: #f8faf9;
-  --secondary: #2d3136;
-  --tertiary: #121417;
-  --accent: #1fc4a7;
-  --accent-strong: #167164;
-  --accent-alt: #6cb8ff;
-  --border: #d7dbde;
-
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Playfair Display', 'Times New Roman', serif;
-  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-playfair: 'Playfair Display', 'Times New Roman', serif;
+  --paper: #f2efe7;
+  --ink: #11110f;
+  --acid: #dfff45;
+  --coral: #ff6542;
+  --sky: #9ab9ff;
+  --fog: #d8d5cc;
+  --white: #fffefa;
+  --primary: var(--paper);
+  --secondary: #4d4c47;
+  --tertiary: var(--ink);
+  --accent: var(--acid);
+  --accent-strong: #627500;
+  --accent-alt: var(--coral);
+  --border: var(--fog);
+  --font-sans: 'Satoshi', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Satoshi', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* ---------------------------------------------------
-   EXPOSE COLORS TO TAILWIND UTILITIES
-   This generates:
-   bg-primary / text-secondary / border-accent etc.
---------------------------------------------------- */
 @theme inline {
-  /* Base semantic tokens */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-acid: var(--acid);
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
+  --color-fog: var(--fog);
+  --color-white-soft: var(--white);
   --color-primary: var(--primary);
   --color-secondary: var(--secondary);
   --color-tertiary: var(--tertiary);
@@ -33,113 +36,102 @@
   --color-accent-alt: var(--accent-alt);
   --color-border: var(--border);
   --color-muted: var(--secondary);
-
-  /* Fonts */
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
-  --font-playfair: var(--font-playfair);
-  --font-inter: var(--font-inter);
-
-  /* Hover states (auto-computed, elegant) */
-  --color-primary-hover: color-mix(in srgb, var(--primary), black 4%);
-  --color-secondary-hover: color-mix(in srgb, var(--secondary), black 8%);
-  --color-tertiary-hover: color-mix(in srgb, var(--tertiary), white 10%);
-  --color-accent-hover: color-mix(in srgb, var(--accent), black 8%);
-  --color-border-hover: color-mix(in srgb, var(--border), black 6%);
+  --font-inter: var(--font-sans);
+  --font-playfair: var(--font-display);
 }
 
-/* ---------------------------------------------------
-   DARK MODE OVERRIDES
---------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary: #eef2f7;
-    --secondary: #4b5563;
-    --tertiary: #0f172a;
-    --accent: #2da6a0;
-    --border: #d7dce3;
-  }
-}
-
-/* ---------------------------------------------------
-   GLOBAL RESET
---------------------------------------------------- */
-body {
-  background-color: var(--primary);
-  color: var(--tertiary);
-  font-family: var(--font-sans);
-}
-
-.section-space {
-  padding-block: clamp(3rem, 14vh, 4rem);
+* {
+  box-sizing: border-box;
 }
 
 html {
   overflow-y: scroll;
+  scroll-behavior: smooth;
+  background: var(--paper);
 }
 
-@keyframes floatGlow {
-  0% {
-    transform: translate3d(-12px, 0, 0) scale(1);
-    opacity: 0.18;
-  }
-  100% {
-    transform: translate3d(12px, 10px, 0) scale(1.04);
-    opacity: 0.28;
-  }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--accent), transparent 82%);
-  color: var(--tertiary);
-}
-
-/* Remove mobile tap flash on interactive elements */
 button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
 }
 
-.font-playfair {
-  font-family: var(--font-playfair);
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-.font-inter {
-  font-family: var(--font-inter);
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
 }
 
-@keyframes pulse-slow {
-  0% {
-    opacity: 0.45;
-    transform: scale(1);
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.font-playfair,
+.font-inter,
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.studio-grain {
+  position: relative;
+}
+
+.studio-grain::after {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-image: url('/textures/grain.png');
+  background-size: 180px;
+  content: '';
+  opacity: 0.08;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.marquee-track {
+  animation: studio-marquee 28s linear infinite;
+}
+
+@keyframes studio-marquee {
+  to {
+    transform: translateX(-50%);
   }
-  50% {
-    opacity: 0.75;
-    transform: scale(1.08);
-  }
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
 }
 
-.animate-pulse-slow {
-  animation: pulse-slow 12s ease-in-out infinite;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.bg-grid-light {
-  background-color: var(--primary);
-  background-image: linear-gradient(
-      to right,
-      color-mix(in srgb, var(--tertiary), transparent 94%) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--tertiary), transparent 94%) 1px,
-      transparent 1px
-    );
-  background-size: 48px 48px;
-  background-position: center;
+  .marquee-track {
+    animation-play-state: paused;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

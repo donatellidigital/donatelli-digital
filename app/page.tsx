@@ -1,74 +1,70 @@
 'use client';
 
 import { useState } from 'react';
-
-import HeroDesign from '@/components/sections/HeroDesign';
-import ManifestoSection from '@/components/sections/ManifestoSection';
-import MarqueeStrip from '@/components/sections/MarqueeStrip';
-import ProcessSection from '@/components/sections/ProcessSection';
-import DeliverablesSection from '@/components/sections/DeliverablesSection';
-import WorkSection from '@/components/sections/WorkSection';
-import FooterCta from '@/components/sections/FooterCta';
-import TestimonialsCarousel from '@/components/TestimonialsCarousel';
 import ContactModal from '@/components/ContactModal';
+import CapabilityGrid from '@/components/redesign/CapabilityGrid';
+import FooterCta from '@/components/redesign/FooterCta';
+import Hero from '@/components/redesign/Hero';
+import HomeScrollMotion from '@/components/redesign/HomeScrollMotion';
+import ProcessStack from '@/components/redesign/ProcessStack';
+import ServiceAccordion from '@/components/redesign/ServiceAccordion';
+import StudioNav from '@/components/redesign/StudioNav';
+import TestimonialCarousel from '@/components/redesign/TestimonialCarousel';
+import WorkGallery, {
+  type StudioProject
+} from '@/components/redesign/WorkGallery';
 
-const projects = [
+const projects: StudioProject[] = [
   {
-    link: '/work/lumina-architects',
+    href: '/work/lumina-architects',
     title: 'Lumina Architects',
-    subtitle: 'Brand Identity + Website Concept',
-    img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2727&auto=format&fit=crop',
-    tags: ['Concept', 'Identity', 'Front-End']
+    discipline: 'Identity and digital direction',
+    image:
+      'https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2727&auto=format&fit=crop'
   },
   {
-    link: 'https://www.turnitupcoverband.com',
+    href: 'https://www.turnitupcoverband.com',
     title: 'Turn It Up!',
-    subtitle: 'Web Design + Development',
-    img: 'images/tiu-home.webp',
-    tags: ['Client', 'Design', 'Development'],
-    external: true,
-    badgeLabel: 'Live Site',
-    mt: 'md:mt-32'
+    discipline: 'Web design and development',
+    image: '/images/tiu-home.webp',
+    external: true
   },
   {
-    link: '/work/aero-systems',
+    href: '/work/aero-systems',
     title: 'Aero Systems',
-    subtitle: 'SaaS Website Concept',
-    img: 'https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2864&auto=format&fit=crop',
-    tags: ['Concept', 'SaaS', 'Product']
+    discipline: 'Product narrative and interface',
+    image: 'https://picsum.photos/seed/aero-system-wide/1920/1400'
   },
   {
-    link: '/work/kanso-living',
+    href: '/work/kanso-living',
     title: 'Kanso Living',
-    subtitle: 'Lifestyle Commerce Concept',
-    img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop',
-    tags: ['Concept', 'E-Commerce', 'Brand'],
-    mt: 'md:mt-32'
+    discipline: 'Commerce and editorial systems',
+    image: 'https://picsum.photos/seed/kanso-editorial/1600/1100'
   }
-];
-
-const marqueeItems = [
-  'Identity',
-  'SEO',
-  'E-Commerce',
-  'Strategy',
-  'Web Design'
 ];
 
 export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
+  const openContact = () => setContactOpen(true);
 
   return (
-    <div className="relative bg-grid-light text-tertiary overflow-hidden font-inter">
-      <HeroDesign onOpenContact={() => setContactOpen(true)} />
-      <ManifestoSection />
-      <MarqueeStrip items={marqueeItems} />
-      <ProcessSection />
-      <DeliverablesSection onOpenContact={() => setContactOpen(true)} />
-      <WorkSection projects={projects} />
-      <TestimonialsCarousel />
-      <FooterCta onOpenContact={() => setContactOpen(true)} />
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
-    </div>
+    <main
+      id="main-content"
+      className="w-full max-w-full overflow-x-hidden bg-paper text-ink"
+    >
+      <HomeScrollMotion />
+      <StudioNav onOpenContact={openContact} />
+      <Hero onOpenContact={openContact} />
+      <CapabilityGrid />
+      <WorkGallery projects={projects} />
+      <ProcessStack />
+      <ServiceAccordion onOpenContact={openContact} />
+      <TestimonialCarousel />
+      <FooterCta onOpenContact={openContact} />
+      <ContactModal
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
+      />
+    </main>
   );
 }
