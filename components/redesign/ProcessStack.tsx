@@ -24,6 +24,12 @@ const steps = [
     text: 'We refine performance, accessibility, and handoff details so the new system is ready to work from day one.',
     icon: 'lucide:circle-check-big',
     color: 'bg-white-soft text-ink'
+  },
+  {
+    title: 'Support what is live',
+    text: 'Managed clients can keep hosting, maintenance, updates, monitoring, and small content improvements with Donatelli after launch.',
+    icon: 'lucide:life-buoy',
+    color: 'bg-acid text-ink'
   }
 ];
 

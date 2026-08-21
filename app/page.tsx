@@ -6,10 +6,12 @@ import CapabilityGrid from '@/components/redesign/CapabilityGrid';
 import FooterCta from '@/components/redesign/FooterCta';
 import Hero from '@/components/redesign/Hero';
 import HomeScrollMotion from '@/components/redesign/HomeScrollMotion';
+import ManagedFaq from '@/components/redesign/ManagedFaq';
 import ProcessStack from '@/components/redesign/ProcessStack';
 import ServiceAccordion from '@/components/redesign/ServiceAccordion';
 import StudioNav from '@/components/redesign/StudioNav';
 import TestimonialCarousel from '@/components/redesign/TestimonialCarousel';
+import WaysToWork from '@/components/redesign/WaysToWork';
 import WorkGallery, {
   type StudioProject
 } from '@/components/redesign/WorkGallery';
@@ -56,10 +58,12 @@ export default function Home() {
       <StudioNav onOpenContact={openContact} />
       <Hero onOpenContact={openContact} />
       <CapabilityGrid />
+      <WaysToWork onOpenContact={openContact} />
       <WorkGallery projects={projects} />
       <ProcessStack />
       <ServiceAccordion onOpenContact={openContact} />
       <TestimonialCarousel />
+      <ManagedFaq />
       <FooterCta onOpenContact={openContact} />
       <ContactModal
         open={contactOpen}

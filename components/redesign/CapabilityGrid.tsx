@@ -4,7 +4,7 @@ const capabilities = [
   'Positioning',
   'Narrative systems',
   'Conversion architecture',
-  'Visual direction'
+  'Managed care'
 ];
 
 export default function CapabilityGrid() {
@@ -13,7 +13,9 @@ export default function CapabilityGrid() {
     'Brand systems',
     'Web design',
     'Development',
-    'SEO foundations'
+    'SEO foundations',
+    'Hosting',
+    'Website care'
   ];
 
   return (
@@ -32,7 +34,8 @@ export default function CapabilityGrid() {
               className="max-w-sm text-lg leading-relaxed text-secondary"
             >
               We connect the strategic idea to every screen, interaction, and
-              line of code.
+              line of code, then keep the website stable when the work calls
+              for ongoing care.
             </p>
           </div>
 
@@ -76,8 +79,8 @@ export default function CapabilityGrid() {
                 End to end
               </p>
               <p className="max-w-xs text-sm leading-relaxed">
-                One connected team from first question through final
-                deployment.
+                One connected team from first question through launch, with
+                support plans available after the site is live.
               </p>
             </article>
 
@@ -87,7 +90,7 @@ export default function CapabilityGrid() {
             >
               <p className="max-w-3xl text-[clamp(2rem,4vw,4.2rem)] font-bold leading-[1.02]">
                 No template thinking. No handoff gaps. No mystery in the
-                process.
+                process, whether it is a project or a managed monthly plan.
               </p>
               <div className="flex items-center justify-between border-t border-ink/20 pt-5">
                 <span className="font-bold">Clarity from kickoff to launch</span>
