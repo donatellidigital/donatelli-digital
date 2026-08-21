@@ -18,13 +18,15 @@ const services = [
   },
   {
     title: 'Digital',
-    detail: 'Editorial web design, responsive interaction, and conversion flow.',
+    detail:
+      'Editorial web design, responsive interaction, conversion flow, and managed website plans for smaller teams.',
     image: 'https://picsum.photos/seed/digital-surface/900/1200',
     glow: 'group-hover:border-coral group-hover:shadow-[0_0_42px_rgba(255,122,89,0.42)]'
   },
   {
     title: 'Build',
-    detail: 'Performant front-end development, SEO foundations, and launch.',
+    detail:
+      'Performant front-end development, SEO foundations, launch, hosting, maintenance, and support.',
     image: 'https://picsum.photos/seed/build-structure/900/1200',
     glow: 'group-hover:border-white-soft group-hover:shadow-[0_0_42px_rgba(255,254,250,0.34)]'
   }
@@ -46,7 +48,7 @@ export default function ServiceAccordion({
             data-motion="words"
             className="max-w-4xl text-[clamp(3rem,7vw,6.8rem)] font-black leading-[0.92]"
           >
-            One studio. The whole story.
+            One studio. Two ways in.
           </h2>
           <button
             type="button"

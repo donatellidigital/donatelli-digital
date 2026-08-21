@@ -20,13 +20,19 @@ const FormSchema = z.object({
 
 type FormValues = z.infer<typeof FormSchema>;
 
-const servicesList = ['Web Design', 'Development', 'Branding', 'Site Audit'];
+const servicesList = [
+  'Custom Website',
+  'Managed Website Plan',
+  'Web Design',
+  'Development',
+  'Branding',
+  'Site Audit'
+];
 const budgetsList = [
-  '$0 - $5k',
-  '$5k - $10k',
-  '$10k - $25k',
-  '$25k - $50k',
-  '$50k+'
+  'Managed plan',
+  'Custom project',
+  'Not sure yet',
+  'Need guidance on scope'
 ];
 
 export default function ContactModal({
@@ -135,8 +141,8 @@ export default function ContactModal({
               Let&apos;s make the next version matter.
             </h2>
             <p className="mt-5 max-w-lg text-secondary">
-              Tell us what is changing, what is not working, and where you want
-              the brand to go.
+              Tell us what is changing, what is not working, and whether you
+              are thinking about a custom project or managed website plan.
             </p>
 
             {/* SUCCESS */}
@@ -149,7 +155,7 @@ export default function ContactModal({
                     className="mx-auto mb-4 text-accent-strong"
                   />
                   <h3 className="mb-3 text-3xl font-black text-ink">
-                    Message Sent
+                    Message sent
                   </h3>
                   <p className="mx-auto max-w-sm text-secondary">
                     Thanks for reaching out. We&apos;ll get back to you within
@@ -222,7 +228,7 @@ export default function ContactModal({
                 {/* SERVICES */}
                 <div>
                   <label className="text-sm font-bold text-secondary">
-                    I&apos;m Interested In…
+                    I&apos;m interested in
                   </label>
                   <div className="flex flex-wrap gap-3 mt-3">
                     {servicesList.map((s) => (
@@ -260,7 +266,7 @@ export default function ContactModal({
                 {/* BUDGET */}
                 <div>
                   <label className="text-sm font-bold text-secondary">
-                    Project Budget (USD)
+                    Budget or plan range
                   </label>
                   <div className="flex flex-wrap gap-3 mt-3">
                     {budgetsList.map((b) => (
@@ -300,6 +306,7 @@ export default function ContactModal({
                   </label>
                   <textarea
                     id="contact-details"
+                    placeholder="Share the site you need, what should be included, and whether you want ongoing hosting, maintenance, or support."
                     {...register('details')}
                     className="mt-3 h-28 w-full resize-y border-2 border-ink/30 bg-white-soft p-3 focus:border-ink focus:outline-none"
                   />

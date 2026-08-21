@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://donatellidigital.com'),
   title: 'Donatelli Digital | Strategy, Design & Development',
   description:
-    'Independent digital studio building distinctive, high-performing brand experiences.',
+    'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
   alternates: {
     canonical: '/'
   },
   openGraph: {
     title: 'Donatelli Digital | Strategy, Design & Development',
     description:
-      'Independent digital studio building distinctive, high-performing brand experiences.',
+      'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
     url: '/',
     siteName: 'Donatelli Digital',
     images: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Donatelli Digital | Strategy, Design & Development',
     description:
-      'Independent digital studio building distinctive, high-performing brand experiences.',
+      'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
     images: ['/donatelli-digital-avatar.png']
   },
   robots: {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: '/favicon.ico'
       }
     ],
-    apple: '/donatelli-digital-avatar.png'
+    apple: '/donatelli-digital-icon.png'
   }
 };
 

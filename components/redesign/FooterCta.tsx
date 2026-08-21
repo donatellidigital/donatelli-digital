@@ -36,7 +36,7 @@ export default function FooterCta({
           <div>
             <p className="font-black uppercase">Donatelli Digital</p>
             <p className="mt-2 text-white/50">
-              Strategy, design, and development.
+              Strategy, design, development, and website care.
             </p>
           </div>
           <div className="flex flex-wrap gap-6 text-white/70">
@@ -48,6 +48,9 @@ export default function FooterCta({
             </a>
             <a className="hover:text-acid" href="#services">
               Services
+            </a>
+            <a className="hover:text-acid" href="#ways-to-work">
+              Ways to work
             </a>
           </div>
           <p className="text-white/50">

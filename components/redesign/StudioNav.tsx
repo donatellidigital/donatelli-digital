@@ -28,6 +28,12 @@ export default function StudioNav({
           <a className="transition-colors hover:text-coral" href="#services">
             Services
           </a>
+          <a
+            className="transition-colors hover:text-coral"
+            href="#ways-to-work"
+          >
+            Plans
+          </a>
         </div>
 
         <button

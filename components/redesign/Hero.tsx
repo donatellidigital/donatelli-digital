@@ -19,8 +19,8 @@ export default function Hero({
             data-motion="reveal"
             className="mb-7 max-w-sm text-base font-medium leading-relaxed text-secondary"
           >
-            Strategy, design, and development for brands that have outgrown
-            looking like everyone else.
+            Strategy, design, development, and ongoing website care for brands
+            that have outgrown looking like everyone else.
           </p>
 
           <h1
@@ -51,6 +51,14 @@ export default function Hero({
               Discuss your project
             </button>
           </div>
+
+          <p
+            data-motion="reveal"
+            className="mt-6 max-w-xl border-l-4 border-coral pl-4 text-sm font-semibold leading-relaxed text-secondary md:text-base"
+          >
+            Custom websites and fully managed monthly plans, shaped around how
+            you want to invest.
+          </p>
         </div>
 
         <div className="relative min-h-[320px] lg:col-span-4 lg:min-h-[580px]">
