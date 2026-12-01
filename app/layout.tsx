@@ -6,16 +6,16 @@ const isVercel = process.env.VERCEL === '1';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://donatellidigital.com'),
-  title: 'Donatelli Digital | Strategy, Design & Development',
+  title: 'Donatelli Digital | Web Design for North Shore Businesses',
   description:
-    'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
+    'Custom websites and ongoing website care for North Shore service businesses. Designed and built by Mark Donatelli in Swampscott, Massachusetts.',
   alternates: {
     canonical: '/'
   },
   openGraph: {
-    title: 'Donatelli Digital | Strategy, Design & Development',
+    title: 'Donatelli Digital | Web Design for North Shore Businesses',
     description:
-      'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
+      'Custom websites and ongoing website care for North Shore service businesses. Designed and built by Mark Donatelli in Swampscott, Massachusetts.',
     url: '/',
     siteName: 'Donatelli Digital',
     images: [
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Donatelli Digital | Strategy, Design & Development',
+    title: 'Donatelli Digital | Web Design for North Shore Businesses',
     description:
-      'Independent digital studio building distinctive websites, brand experiences, and managed website care plans.',
+      'Custom websites and ongoing website care for North Shore service businesses. Designed and built by Mark Donatelli in Swampscott, Massachusetts.',
     images: ['/donatelli-digital-avatar.png']
   },
   robots: {
@@ -59,14 +59,6 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="https://images.unsplash.com/photo-1717169375815-607a9a72a114?auto=format&fit=crop&fm=jpg&q=80&w=1600"
-          fetchPriority="high"
-        />
-      </head>
       <body className="antialiased">
         <a
           href="#main-content"

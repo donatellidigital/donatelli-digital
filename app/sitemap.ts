@@ -5,6 +5,7 @@ const baseUrl = 'https://donatellidigital.com';
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
+    '/work/turn-it-up',
     '/work/aero-systems',
     '/work/kanso-living',
     '/work/lumina-architects'
